@@ -17,29 +17,51 @@ app.disable("x-powered-by");
 app.use(express.json({ limit: "64kb" }));
 app.use(cookieParser());
 
-const allowedOrigins = [
+const normalizeOrigin = (value) => {
+    try {
+        const url = new URL(value.trim());
+        if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+        return url.origin;
+    } catch {
+        return null;
+    }
+};
+
+const configuredClientOrigins = (process.env.CLIENT_URL || "")
+    .split(",")
+    .map((origin) => normalizeOrigin(origin))
+    .filter(Boolean);
+
+const allowedOrigins = new Set([
     "http://localhost:5173",
+    "https://nexora-ai-2026.vercel.app",
     "https://nexora-ai-zeta-khaki.vercel.app",
-    process.env.CLIENT_URL,
-].filter(Boolean);
+    ...configuredClientOrigins,
+]);
+const corsOriginErrorCode = "CORS_ORIGIN_NOT_ALLOWED";
 
 app.use(cors({
     origin: (origin, callback) => {
-        if (
-            !origin ||
-            allowedOrigins.includes(origin) ||
-            /^https:\/\/nexora-[a-z0-9-]+-nexoraai3\.vercel\.app$/.test(origin)
-        ) {
+        if (!origin || allowedOrigins.has(origin)) {
             return callback(null, true);
         }
 
-        console.log("CORS blocked origin:", origin);
-        return callback(new Error("Not allowed by CORS"));
+        console.warn("CORS blocked unapproved origin", origin);
+        const error = new Error("Origin not allowed");
+        error.code = corsOriginErrorCode;
+        return callback(error);
     },
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true,
 }));
+
+app.use((error, _req, res, next) => {
+    if (error.code === corsOriginErrorCode) {
+        return res.status(403).json({ error: "This origin is not allowed to access Nexora AI." });
+    }
+    return next(error);
+});
 
 // Mount routes AFTER CORS
 app.use("/api/auth", authRoutes);
