@@ -1,0 +1,124 @@
+.settingsOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(3, 7, 17, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+.settingsDialog {
+  display: flex;
+  width: min(100%, 880px);
+  max-height: min(760px, 90dvh);
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: var(--bg-main);
+  box-shadow: var(--shadow-soft);
+}
+
+.settingsHeader {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.settingsEyebrow { margin: 0 0 4px; color: var(--accent-cyan); font-size: 9px; font-weight: 700; letter-spacing: 0.13em; }
+.settingsHeader h2 { margin: 0; color: var(--text-primary); font-size: 18px; font-weight: 620; letter-spacing: -0.03em; }
+.settingsClose { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--text-secondary); cursor: pointer; }
+.settingsClose:hover { border-color: var(--border-subtle); background: var(--bg-hover); color: var(--text-primary); }
+
+.settingsLayout { display: grid; min-height: 0; flex: 1; grid-template-columns: 190px minmax(0, 1fr); }
+.settingsNav { display: flex; flex-direction: column; gap: 4px; padding: 17px 12px; border-right: 1px solid var(--border-subtle); background: var(--bg-sidebar); }
+.settingsNav button { display: flex; min-height: 40px; align-items: center; gap: 10px; padding: 0 11px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--text-secondary); font-size: 11px; text-align: left; cursor: pointer; }
+.settingsNav button i { width: 16px; color: var(--text-muted); text-align: center; }
+.settingsNav button:hover { background: var(--bg-hover); color: var(--text-primary); }
+.settingsNav button.selected { border-color: color-mix(in srgb, var(--accent) 20%, transparent); background: color-mix(in srgb, var(--accent) 11%, var(--bg-panel)); color: var(--text-primary); }
+.settingsNav button.selected i { color: var(--accent); }
+
+.settingsContent { min-width: 0; overflow: auto; padding: 23px 27px 30px; scrollbar-color: var(--border-strong) transparent; scrollbar-width: thin; }
+.settingsSection > h3,
+.memoryListHeader h3 { margin: 0; color: var(--text-primary); font-size: 14px; font-weight: 650; letter-spacing: -0.015em; }
+.settingsDescription { margin: 8px 0 17px; color: var(--text-secondary); font-size: 11px; line-height: 1.6; }
+.settingsSubheading { margin-top: 28px !important; margin-bottom: 11px !important; }
+.settingCard { display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 16px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--bg-panel); }
+.settingCard > div:first-child { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
+.settingCard strong { color: var(--text-primary); font-size: 11px; font-weight: 620; }
+.settingCard span { color: var(--text-secondary); font-size: 10px; line-height: 1.45; }
+.themeChoice { display: flex; gap: 5px; padding: 3px; border: 1px solid var(--border-subtle); border-radius: 9px; background: var(--bg-main); }
+.themeChoice button { display: flex; min-height: 30px; align-items: center; gap: 6px; padding: 0 9px; border: 0; border-radius: 7px; background: transparent; color: var(--text-secondary); font-size: 10px; cursor: pointer; }
+.themeChoice button.selected { background: var(--bg-raised); color: var(--text-primary); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14); }
+.themeChoice button.selected i { color: var(--accent); }
+.secondaryDangerButton { min-height: 32px; flex: 0 0 auto; padding: 0 11px; border: 1px solid color-mix(in srgb, var(--danger) 30%, var(--border-subtle)); border-radius: 8px; background: transparent; color: var(--danger); font-size: 10px; font-weight: 600; cursor: pointer; }
+.secondaryDangerButton:hover:not(:disabled) { background: color-mix(in srgb, var(--danger) 10%, transparent); }
+.secondaryDangerButton:disabled { opacity: 0.45; cursor: default; }
+
+.settingsSwitch { position: relative; display: inline-flex; width: 40px; height: 23px; flex: 0 0 auto; }
+.settingsSwitch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.settingsSwitch span { width: 40px; height: 23px; border: 1px solid var(--border-strong); border-radius: 99px; background: var(--bg-raised); cursor: pointer; transition: background 150ms ease, border-color 150ms ease; }
+.settingsSwitch span::after { position: absolute; top: 3px; left: 3px; width: 15px; height: 15px; border-radius: 50%; background: var(--text-muted); content: ""; transition: transform 150ms ease, background 150ms ease; }
+.settingsSwitch input:checked + span { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 28%, var(--bg-raised)); }
+.settingsSwitch input:checked + span::after { transform: translateX(17px); background: var(--accent); }
+.settingsSwitch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.settingsSwitch input:disabled + span { opacity: 0.55; cursor: default; }
+
+.memoryEditor { display: grid; gap: 8px; margin-top: 19px; padding: 14px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--bg-panel); }
+.memoryEditor > label { color: var(--text-primary); font-size: 10px; font-weight: 650; }
+.memoryEditor textarea { min-height: 64px; resize: vertical; padding: 10px; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-main); color: var(--text-primary); font-size: 11px; line-height: 1.5; }
+.memoryEditor textarea::placeholder { color: var(--text-muted); }
+.memoryEditorActions { display: flex; align-items: center; gap: 8px; }
+.memoryEditorActions select { min-height: 32px; padding: 0 8px; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-main); color: var(--text-secondary); font-size: 10px; }
+.settingsPrimaryButton { min-height: 32px; margin-left: auto; padding: 0 12px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-size: 10px; font-weight: 650; cursor: pointer; }
+.settingsPrimaryButton:disabled { opacity: 0.5; cursor: default; }
+.settingsTextButton { min-height: 30px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent; color: var(--text-secondary); font-size: 10px; cursor: pointer; }
+.settingsTextButton:hover:not(:disabled) { background: var(--bg-hover); color: var(--text-primary); }
+.settingsTextButton:disabled { opacity: 0.45; cursor: default; }
+.memoryListHeader { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 21px 0 9px; }
+.memoryList { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.memoryItem { display: flex; min-width: 0; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 13px; border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-panel); }
+.memoryItemText { min-width: 0; }
+.memoryItemText > span { color: var(--accent-cyan); font-size: 9px; font-weight: 650; }
+.memoryItemText p { margin: 5px 0 0; color: var(--text-primary); font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.memoryItemActions { display: flex; gap: 3px; }
+.memoryItemActions button { display: grid; width: 29px; height: 29px; flex: 0 0 auto; place-items: center; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--text-muted); font-size: 10px; cursor: pointer; }
+.memoryItemActions button:hover:not(:disabled) { border-color: var(--border-subtle); background: var(--bg-hover); color: var(--text-primary); }
+.memoryItemActions button:last-child:hover:not(:disabled) { color: var(--danger); }
+.memoryItemActions button:disabled { opacity: 0.45; cursor: default; }
+.memoryEmpty { margin: 0; padding: 16px; border: 1px dashed var(--border-strong); border-radius: 10px; color: var(--text-secondary); font-size: 10px; line-height: 1.6; }
+
+.accountDetails { display: grid; gap: 0; margin-top: 18px; border: 1px solid var(--border-subtle); border-radius: 11px; background: var(--bg-panel); }
+.accountDetails > div { display: grid; gap: 5px; padding: 13px 14px; }
+.accountDetails > div + div { border-top: 1px solid var(--border-subtle); }
+.accountDetails span { color: var(--text-muted); font-size: 9px; }
+.accountDetails strong { color: var(--text-primary); font-size: 11px; font-weight: 550; overflow-wrap: anywhere; }
+.settingsLogoutButton { display: flex; min-height: 37px; align-items: center; gap: 9px; margin-top: 15px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--danger) 30%, var(--border-subtle)); border-radius: 9px; background: transparent; color: var(--danger); font-size: 10px; font-weight: 600; cursor: pointer; }
+.settingsLogoutButton:hover { background: color-mix(in srgb, var(--danger) 10%, transparent); }
+.settingsNotice { margin: 0 0 13px; padding: 9px 11px; border: 1px solid color-mix(in srgb, var(--success) 30%, var(--border-subtle)); border-radius: 8px; background: color-mix(in srgb, var(--success) 9%, transparent); color: var(--success); font-size: 10px; line-height: 1.45; }
+.settingsNotice-error { border-color: color-mix(in srgb, var(--danger) 34%, var(--border-subtle)); background: color-mix(in srgb, var(--danger) 8%, transparent); color: var(--danger); }
+
+@media (max-width: 700px) {
+  .settingsOverlay { align-items: end; padding: 0; }
+  .settingsDialog { width: 100%; max-height: min(92dvh, 840px); border-radius: 18px 18px 0 0; }
+  .settingsHeader { min-height: 67px; padding: 11px 17px; }
+  .settingsLayout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .settingsNav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 8px 11px; border-right: 0; border-bottom: 1px solid var(--border-subtle); }
+  .settingsNav button { min-height: 35px; justify-content: center; gap: 6px; padding: 0 5px; font-size: 9px; }
+  .settingsContent { padding: 17px 15px 25px; }
+  .settingCard { align-items: flex-start; gap: 10px; padding: 12px; }
+  .themeChoice { flex: 0 0 auto; }
+  .themeChoice button { padding: 0 7px; }
+}
+
+@media (max-width: 400px) {
+  .themeChoice button { width: 32px; justify-content: center; padding: 0; font-size: 0; }
+  .themeChoice button i { font-size: 11px; }
+  .memoryEditorActions { flex-wrap: wrap; }
+  .memoryEditorActions select { flex: 1; }
+}

@@ -21,7 +21,16 @@ const UserSchema = new mongoose.Schema(
             type: String,
             required: true,
             select: false
-        }
+        },
+        memoryEnabled: {
+            type: Boolean,
+            default: true,
+        },
+        memoryVersion: {
+            type: Number,
+            default: 0,
+            min: 0,
+        },
     },
     { timestamps: true }
 );

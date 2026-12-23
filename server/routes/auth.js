@@ -6,6 +6,12 @@ import User from "../models/User.js";
 import requireAuth from "../middleware/requireAuth.js";
 
 const router = express.Router();
+const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    path: "/"
+};
 
 const createToken = (userId) => {
     return jwt.sign(
@@ -23,7 +29,7 @@ router.get("/me", requireAuth, async (req, res) => {
             return res.status(404).json({ error: "User not found" });
         }
 
-        res.json({ user });
+        res.json({ user: { ...user.toObject(), memoryEnabled: user.memoryEnabled !== false } });
     } catch (err) {
         res.status(500).json({ error: "Failed to get user" });
     }
@@ -78,20 +84,15 @@ router.post("/register", async (req, res) => {
 
         const token = createToken(user._id);
 
-        res.cookie("nexora_token", token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "none",
-            maxAge: 24 * 60 * 60 * 1000,
-            path: "/"
-        });
+        res.cookie("nexora_token", token, { ...cookieOptions, maxAge: 24 * 60 * 60 * 1000 });
 
         return res.status(201).json({
             message: "Account created successfully",
             user: {
                 id: user._id,
                 name: user.name,
-                email: user.email
+                email: user.email,
+                memoryEnabled: user.memoryEnabled !== false,
             }
         });
     } catch (error) {
@@ -149,20 +150,15 @@ router.post("/login", async (req, res) => {
 
         const token = createToken(user._id);
 
-        res.cookie("nexora_token", token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "none",
-            maxAge: 24 * 60 * 60 * 1000,
-            path: "/"
-        });
+        res.cookie("nexora_token", token, { ...cookieOptions, maxAge: 24 * 60 * 60 * 1000 });
 
         return res.json({
             message: "Login successful",
             user: {
                 id: user._id,
                 name: user.name,
-                email: user.email
+                email: user.email,
+                memoryEnabled: user.memoryEnabled !== false,
             }
         });
     } catch (error) {
@@ -175,12 +171,7 @@ router.post("/login", async (req, res) => {
 
 // LOGOUT
 router.post("/logout", (req, res) => {
-    res.clearCookie("nexora_token", {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "none",
-        path: "/"
-    });
+    res.clearCookie("nexora_token", cookieOptions);
 
     return res.json({
         message: "Logged out successfully"

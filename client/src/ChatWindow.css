@@ -1,337 +1,269 @@
-
-/* Main chat layout */
 .chatWindow {
-  background-color: var(--bg-main);
-  height: 100vh;
-  height: 100dvh;
-  width: 100%;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-main);
+}
+
+.chatLoading {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.chatLoading img { width: 42px; height: 22px; border-radius: 5px; object-fit: cover; }
+.chatLoading span { animation: loading-pulse 1200ms ease-in-out infinite alternate; }
+
+@keyframes loading-pulse {
+  to { opacity: 0.45; }
+}
+
+.navbar {
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  min-height: 64px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 15px;
+  padding: 0 25px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--bg-main) 94%, transparent);
+}
+
+.navbarTitle {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 11px;
   overflow: hidden;
 }
 
-/* Top navigation */
-.navbar {
-  flex-shrink: 0;
-  width: 100%;
-  min-height: 64px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 20px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.navbar > span {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-.navbar > span i {
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-
-.userIconDiv {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 5px;
-  cursor: pointer;
-  border-radius: 50%;
-}
-
-.userIconDiv:hover {
-  background-color: var(--hover-bg);
-}
-
-.userIcon {
-  background-color: var(--accent);
-  height: 34px;
-  width: 34px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-}
-
-/* Profile dropdown */
-.dropDown {
-  position: absolute;
-  top: 58px;
-  right: 16px;
-  width: 190px;
-  max-width: calc(100vw - 32px);
-  background-color: var(--bg-card);
-  padding: 6px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  text-align: left;
-  z-index: 1000;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-}
-
-.dropDownItems {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.9rem;
-  margin: 2px 0;
-  padding: 11px 10px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.dropDownItems:hover {
-  background-color: var(--hover-bg);
-}
-
-.dropDownItems i {
-  width: 18px;
-  color: var(--text-secondary);
-}
-
-/* Loading indicator */
-.chatWindow > .loader,
-.chatWindow > span {
-  flex-shrink: 0;
-}
-
-/* Message input area */
-.chatInput {
-  flex-shrink: 0;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  padding: 12px 20px 8px;
-}
-
-.inputBox {
-  width: 100%;
-  max-width: 800px;
-  min-width: 0;
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.inputBox input {
-  width: 100%;
-  min-width: 0;
-  min-height: 54px;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-card);
+.brandName {
+  flex: 0 0 auto;
   color: var(--text-primary);
-  padding: 16px 56px 16px 18px;
-  border-radius: 16px;
-  font-size: 1rem;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
-  outline: none;
-  transition: border-color 0.2s ease;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
 }
 
-.inputBox input::placeholder {
-  color: var(--text-secondary);
-}
+.navbarLogoIcon { display: block; width: 29px; height: 16px; flex: 0 0 auto; border-radius: 4px; object-fit: cover; }
+.settingsHeaderButton { width: 34px; height: 34px; }
 
-.inputBox input:focus {
-  border-color: rgba(51, 156, 255, 0.7);
-}
-
-#submit {
-  position: absolute;
-  right: 10px;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 17px;
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-#submit:hover {
-  background-color: var(--hover-bg);
-}
-
-.info {
-  max-width: 100%;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  padding: 8px 4px 0;
-  margin: 0;
-  color: var(--text-secondary);
-  text-align: center;
-}
-
-/* Tablet and mobile */
-@media (max-width: 768px) {
-  .navbar {
-    min-height: 58px;
-    padding: 0 14px;
-  }
-
-  .chatInput {
-    padding: 10px 12px 6px;
-  }
-
-  .inputBox input {
-    min-height: 50px;
-    font-size: 16px;
-    border-radius: 14px;
-  }
-
-  .dropDown {
-    right: 10px;
-  }
-}
-
-/* Small mobile screens */
-@media (max-width: 400px) {
-  .navbar {
-    padding: 0 10px;
-  }
-
-  .chatInput {
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-
-  .info {
-    font-size: 0.7rem;
-  }
-}
-
+.brandName span { color: var(--accent); font-size: 10px; letter-spacing: 0.05em; }
+.activeChatTitle { overflow: hidden; color: var(--text-muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.navbarActions { display: flex; align-items: center; gap: 8px; }
+.themeButton { width: 34px; height: 34px; }
 
 .menuButton {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin-right: 10px;
+  display: none;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
   background: transparent;
-  color: var(--text-primary);
+  color: var(--text-secondary);
   cursor: pointer;
 }
 
-.menuButton:hover {
-  background-color: var(--hover-bg);
-}
-
-.brandName {
-  margin-right: auto;
-}
-
-@media (min-width: 601px) {
-  .menuButton {
-    display: none;
-  }
-}
-
-@media (max-width: 600px) {
-  .menuButton {
-    display: flex;
-  }
-}
-
-.navbarAuth {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+.menuButton:hover { background: var(--bg-hover); color: var(--text-primary); }
 
 .authNavButton {
-  padding: 8px 14px;
+  min-height: 34px;
+  padding: 0 12px;
   border: 1px solid var(--border-subtle);
-  border-radius: 20px;
+  border-radius: 9px;
   background: transparent;
-  color: var(--text-primary);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.registerNavButton {
-  background: var(--text-primary);
-  color: var(--bg-main);
+.authNavButton:hover { border-color: var(--border-strong); color: var(--text-primary); }
+.registerNavButton { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.registerNavButton:hover { border-color: var(--accent); color: var(--accent-ink); filter: brightness(1.05); }
+
+.profileWrap { position: relative; }
+
+.profileButton {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  background: var(--bg-raised);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
+.profileButton:hover { border-color: var(--accent); }
+
+.profileMenu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 20;
+  width: 220px;
+  padding: 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-soft);
+}
+
+.profileMenuUser { display: flex; flex-direction: column; gap: 4px; padding: 10px; overflow: hidden; }
+.profileMenuUser strong { overflow: hidden; color: var(--text-primary); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.profileMenuUser span { overflow: hidden; color: var(--text-muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.profileMenu > button { display: flex; width: 100%; align-items: center; gap: 9px; padding: 10px; border: 0; border-radius: 8px; background: transparent; color: var(--text-secondary); font-size: 11px; text-align: left; cursor: pointer; }
+.profileMenu > button:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+.composerDock {
+  z-index: 1;
+  width: 100%;
+  flex: 0 0 auto;
+  padding: 14px 20px 13px;
+  background: linear-gradient(0deg, var(--bg-main) 75%, color-mix(in srgb, var(--bg-main) 0%, transparent));
+}
+
+.chatInput { width: min(100%, 810px); margin: 0 auto; }
+
+.composerBox {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px 10px 10px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 17px;
+  background: var(--bg-panel);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.composerBox:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border-strong));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 8%, transparent), 0 8px 28px rgba(0, 0, 0, 0.08);
+}
+
+.composerBox textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 26px;
+  max-height: 180px;
+  resize: none;
+  overflow-y: auto;
+  padding: 2px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.composerBox textarea::placeholder { color: var(--text-muted); }
+.composerBox textarea:disabled { opacity: 0.65; }
+
+.sendButton {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity 140ms ease, transform 140ms ease, background 140ms ease;
+}
+
+.sendButton:hover:not(:disabled) { transform: translateY(-1px); }
+.sendButton:disabled { background: var(--bg-hover); color: var(--text-muted); cursor: default; }
+.sendButton.stopButton { background: var(--bg-hover); color: var(--text-primary); }
+.sendButton.stopButton:hover { background: color-mix(in srgb, var(--danger) 20%, var(--bg-hover)); color: var(--danger); }
+
+.composerFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 3px 0;
+  color: var(--text-muted);
+  font-size: 9px;
+  line-height: 1.4;
+}
 
 .loginPromptOverlay {
   position: fixed;
   inset: 0;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
   padding: 20px;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(4, 7, 12, 0.62);
+  backdrop-filter: blur(4px);
 }
 
 .loginPrompt {
   position: relative;
-  width: 100%;
-  max-width: 380px;
-  padding: 28px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  background: #252525;
-  color: #ececec;
+  width: min(100%, 380px);
+  padding: 31px;
+  border: 1px solid var(--border-strong);
+  border-radius: 19px;
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-soft);
   text-align: center;
-  box-sizing: border-box;
 }
 
-.loginPrompt h3 {
-  color: #ececec;
-  margin-bottom: 12px;
+.loginPrompt .welcomeMark { width: 42px; height: 42px; margin-bottom: 16px; font-size: 15px; }
+.guestPromptLogo { display: block; width: 52px; height: 28px; margin: 0 auto 16px; border-radius: 5px; object-fit: cover; }
+.loginPrompt h3 { margin: 0 0 9px; color: var(--text-primary); font-size: 18px; letter-spacing: -0.035em; }
+.loginPrompt p { margin: 0 0 16px; color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
+.loginPrompt > button:not(.closePrompt) { min-height: 38px; margin: 4px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 9px; background: var(--bg-raised); color: var(--text-primary); font-size: 11px; cursor: pointer; }
+.loginPrompt > button:not(.closePrompt):last-child { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.closePrompt { position: absolute; top: 10px; right: 10px; display: grid; width: 30px; height: 30px; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--text-secondary); font-size: 22px; cursor: pointer; }
+.closePrompt:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+@media (max-width: 740px) {
+  .navbar { min-height: 58px; gap: 10px; padding: 0 14px; }
+  .menuButton { display: grid; }
+  .navbarTitle { gap: 7px; }
+  .activeChatTitle { max-width: 44vw; font-size: 10px; }
+  .navbarActions { gap: 5px; }
+  .authNavButton { padding: 0 9px; font-size: 10px; }
+  .themeButton { width: 32px; height: 32px; }
+  .composerDock { padding: 9px 12px 9px; }
+  .composerBox { padding: 8px 8px 8px 13px; border-radius: 15px; }
+  .composerBox textarea { font-size: 16px; }
+  .composerFooter { justify-content: center; padding-top: 6px; text-align: center; font-size: 8px; }
+  .composerFooter span:first-child { display: none; }
 }
 
-.loginPrompt p {
-  color: #b4b4b4;
-  line-height: 1.5;
-}
-
-.loginPrompt button {
-  margin: 8px 4px 0;
-  padding: 10px 16px;
-  border: 1px solid #555;
-  border-radius: 8px;
-  background: #3a3a3a;
-  color: #ffffff;
-  cursor: pointer;
-}
-
-.loginPrompt button:hover {
-  background: #4a4a4a;
-}
-
-.loginPrompt .closePrompt {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  margin: 0;
-  padding: 2px 8px;
-  border: none;
-  background: transparent;
-  color: #b4b4b4;
-  font-size: 24px;
-}
-
-.loginPrompt .closePrompt:hover {
-  background: #3a3a3a;
-  color: #ffffff;
+@media (max-width: 420px) {
+  .activeChatTitle { display: none; }
+  .navbar { padding: 0 10px; }
+  .registerNavButton { display: none; }
+  .composerDock { padding-left: 8px; padding-right: 8px; }
 }

@@ -1,7 +1,9 @@
+import "./Login.css";
 import { Link, useNavigate } from "react-router-dom";
 import { useContext, useState } from "react";
 import { MyContext } from "../MyContext.jsx";
-import "./Login.css";
+import API_URL from "../api.js";
+import nexoraLogo from "../assets/nexora-logo.png";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -18,7 +20,7 @@ export default function Login() {
 
     try {
       const response = await fetch(
-        "https://nexora-ai-server-4u5y.onrender.com/api/auth/login",
+        `${API_URL}/api/auth/login`,
         {
           method: "POST",
           headers: {
@@ -47,8 +49,9 @@ export default function Login() {
   return (
     <div className="auth-page">
       <form className="auth-card" onSubmit={handleLogin}>
-        <h1>Nexora AI</h1>
-        <p>Welcome back! Please log in.</p>
+        <div className="authBrand"><img src={nexoraLogo} alt="Nexora AI" /><span>YOUR PERSONAL AI SPACE</span></div>
+        <h1>Welcome back</h1>
+        <p>Sign in to continue your conversations.</p>
 
         {error && <p className="auth-error">{error}</p>}
 

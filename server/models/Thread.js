@@ -25,8 +25,7 @@ const ThreadSchema = new mongoose.Schema({
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User",
-        required: true,
-        index: true
+        required: true
     },
     title: {
         type: String,
@@ -42,5 +41,7 @@ const ThreadSchema = new mongoose.Schema({
         default: Date.now
     }
 });
+
+ThreadSchema.index({ userId: 1, updatedAt: -1 });
 
 export default mongoose.model("Thread", ThreadSchema);
